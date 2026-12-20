@@ -17,3 +17,20 @@ git log --oneline --graph --all
 
 Перша команда перевіряє об’єкти та зв’язки між ними. Друга показує історію гілок.
 Справність об’єктів не підтверджує авторства змін.
+
+## Контрольне відновлення
+
+Створіть копію зафіксованої історії та відновіть її в новому каталозі.
+Використовуйте вільні шляхи для архіву й клону.
+
+```sh
+git rev-parse HEAD
+git bundle create ../history.bundle HEAD --branches --tags
+git bundle verify ../history.bundle
+git clone ../history.bundle ../restore-check
+git -C ../restore-check fsck --full
+git -C ../restore-check rev-parse HEAD
+```
+
+Порівняйте перший і останній ідентифікатори. Незафіксовані зміни та
+невідстежувані файли слід зберегти окремо.
